@@ -1,0 +1,230 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Submission Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-4 md:p-10">
+
+    <div class="max-w-7xl mx-auto bg-white shadow-xl rounded-xl p-6 md:p-8">
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-3xl font-extrabold text-gray-800 flex items-center">
+                <span class="mr-3">⚙️</span> Submission Admin Dashboard
+            </h1>
+            <p class="mt-1 text-gray-600">List of all responses received. Data is typically managed via a dedicated
+                service (like Netlify/Airtable).</p>
+        </header>
+
+        <div class="mb-6 p-4 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-700">
+            <p class="font-bold">⚠️ Data Source Note:</p>
+            <p class="text-sm">In a real system, this table would automatically populate from your backend database. For
+                the free Netlify setup, view the live data and export the Excel file from your **Netlify Dashboard >
+                Forms** section.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email
+                            / Mobile</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Degree / Year</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Expectations</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Screenshot</th>
+                    </tr>
+                </thead>
+                <tbody id="submission-table-body" class="bg-white divide-y divide-gray-200">
+                    <tr>
+                        <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">Loading submissions...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-8">
+            <a href="/admin/download-data" class="...">
+                Download All Submissions (CSV/Excel)
+            </a>
+        </div>
+
+        <script>
+            const tableBody = document.getElementById('submission-table-body');
+
+            async function loadSubmissions() {
+                try {
+                    // FIX: Use relative path for fetching data
+                    const response = await fetch('/admin/data');
+                    const submissions = await response.json();
+
+                    tableBody.innerHTML = '';
+
+                    if (submissions.length === 0) {
+                        tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">No submissions found yet.</td></tr>`;
+                        return;
+                    }
+
+                    submissions.forEach(data => {
+                        const row = document.createElement('tr');
+                        const filename = data['Attachment Filename'];
+
+                        row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        ${data.Name}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${data['Mail ID']} <br> ${data['Mobile Number']}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${data.Degree} / ${data.Year}
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate" title="${data.Expectations}">
+                        ${data.Expectations}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        ${filename && filename !== 'N/A'
+                                // FIX: Use relative path for attachment link
+                                ? `<a href="/attachments/${filename}" target="_blank" class="text-indigo-600 hover:text-indigo-900 font-bold">Preview Image</a>`
+                                : 'N/A'}
+                    </td>
+                `;
+                        tableBody.appendChild(row);
+                    });
+
+                } catch (error) {
+                    console.error("Error fetching data:", error);
+                    tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 text-center text-sm text-red-500">Error connecting to the server. Check console.</td></tr>`;
+                }
+            }
+
+            // Load data when the page loads
+            loadSubmissions();
+        </script>
+
+    </div>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Submission Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-4 md:p-10">
+
+    <div class="max-w-7xl mx-auto bg-white shadow-xl rounded-xl p-6 md:p-8">
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-3xl font-extrabold text-gray-800 flex items-center">
+                <span class="mr-3">⚙️</span> Submission Admin Dashboard
+            </h1>
+            <p class="mt-1 text-gray-600">List of all responses received, pulled directly from the backend data store.</p>
+        </header>
+
+        <div class="mb-6 p-4 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-700">
+            <p class="font-bold">✨ Live Data View:</p>
+            <p class="text-sm">This table is populated by fetching data from the `/admin/data` endpoint on your Express server. Screenshot links point to the `/attachments/` directory.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email
+                            / Mobile</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Degree / Year</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Expectations</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Screenshot</th>
+                    </tr>
+                </thead>
+                <tbody id="submission-table-body" class="bg-white divide-y divide-gray-200">
+                    <tr>
+                        <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">Loading submissions...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-8">
+            <a href="/admin/download-data" 
+            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                Download All Submissions (CSV/Excel)
+            </a>
+        </div>
+
+        <script>
+            const tableBody = document.getElementById('submission-table-body');
+
+            async function loadSubmissions() {
+                try {
+                    // Fetch data using the relative path (http://localhost:3000/admin/data)
+                    const response = await fetch('/admin/data');
+                    const submissions = await response.json();
+
+                    tableBody.innerHTML = ''; 
+
+                    if (submissions.length === 0) {
+                        tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">No submissions found yet.</td></tr>`;
+                        return;
+                    }
+
+                    submissions.forEach(data => {
+                        const row = document.createElement('tr');
+                        const filename = data['Attachment Filename'];
+
+                        row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        ${data.Name}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${data['Mail ID']} <br> ${data['Mobile Number']}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${data.Degree} / ${data.Year}
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate" title="${data.Expectations}">
+                        ${data.Expectations}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        ${filename && filename !== 'N/A'
+                                // Link to attachment using the relative path (http://localhost:3000/attachments/filename)
+                                ? `<a href="/attachments/${filename}" target="_blank" class="text-indigo-600 hover:text-indigo-900 font-bold">Preview Image</a>`
+                                : 'N/A'}
+                    </td>
+                `;
+                        tableBody.appendChild(row);
+                    });
+
+                } catch (error) {
+                    console.error("Error fetching data:", error);
+                    tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 text-center text-sm text-red-500">Error connecting to the server. Check console.</td></tr>`;
+                }
+            }
+
+            // Load data when the page loads
+            loadSubmissions();
+        </script>
+
+    </div>
+</body>
+
+</html>

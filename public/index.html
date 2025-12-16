@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attractive Response Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles to ensure radio/checkboxes are visible and look good */
+        input[type='radio'], input[type='checkbox'] {
+            @apply h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+
+    <div class="max-w-3xl w-full bg-white shadow-2xl rounded-xl p-8 md:p-12">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-indigo-700">🚀 Join Our Initiative</h1>
+            <p class="mt-2 text-gray-600">Please provide your details below to submit your response and attachment. <br>
+            Book your slot by paying 500rs  </p>
+        </header>
+
+        <form 
+            action="/submit"  
+            method="POST" 
+            enctype="multipart/form-data" 
+            class="space-y-6"
+        >
+        <div>
+        </div>
+            <input type="hidden" name="form-name" value="registration" />
+
+            <div>
+                <label for="full-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                <input type="text" id="full-name" name="Name" required 
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" 
+                       placeholder="First Name Last Name">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="mobile" class="block text-sm font-medium text-gray-700">Mobile Number</label>
+                    <input type="tel" id="mobile" name="Mobile Number" required pattern="[0-9]{10}"
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" 
+                           placeholder="e.g., 9876543210">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Valid Mail ID</label>
+                    <input type="email" id="email" name="Mail ID" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" 
+                           placeholder="you@example.com">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Pursuing Degree</label>
+                <div class="flex flex-wrap gap-4">
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="Degree" value="B.E" required>
+                        <span class="ml-2 text-gray-600">B.E</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="Degree" value="B.Tech">
+                        <span class="ml-2 text-gray-600">B.Tech</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="Degree" value="BSC">
+                        <span class="ml-2 text-gray-600">BSC</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="Degree" value="Others">
+                        <span class="ml-2 text-gray-600">Others</span>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label for="year" class="block text-sm font-medium text-gray-700 mb-2">Year</label>
+                <select id="year" name="Year" required
+                        class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                    <option value="" disabled selected>Select your current year</option>
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year">Third Year</option>
+                    <option value="Final Year">Final Year</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="screenshot" class="block text-sm font-medium text-gray-700">
+                    Payment Screenshot (Attachment)
+                </label>
+                <div class="mt-1 flex items-center space-x-2">
+                    <input type="file" id="screenshot" name="Payment_Screenshot" accept="image/*" required
+                           class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none p-2 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                    <span class="text-xs text-gray-500">Max file size applies to Netlify's free plan.</span>
+                </div>
+            </div>
+
+            <div>
+                <label for="expect" class="block text-sm font-medium text-gray-700">What you expect</label>
+                <textarea id="expect" name="Expectations" rows="3"
+                          class="mt-1 block w-full shadow-sm sm:text-sm border border-gray-300 rounded-md p-3 focus:ring-indigo-500 focus:border-indigo-500" 
+                          placeholder="Briefly describe your expectations..."></textarea>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150">
+                    Submit Response
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div hidden>
+        <form name="success" netlify>
+            <h1>Thank you!</h1>
+            <p>Your submission has been received.</p>
+        </form>
+    </div>
+</body>
+</html>
